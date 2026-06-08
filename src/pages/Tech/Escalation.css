@@ -1,0 +1,651 @@
+/* =========================================
+   🌟 ESCALATION PAGE — PROFESSIONAL UI
+   (Corporate Theme: Yellow / Red / Green)
+========================================= */
+
+/* === GLOBAL RESET === */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-y: auto; /* ✅ Only one scrollbar for the entire page */
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fb;
+  color: #1a1a1a;
+  scroll-behavior: smooth;
+}
+
+/* === PAGE WRAPPER === */
+.escalationpage-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* ✅ Prevents any secondary scrollbars */
+  background: #f8f9fb;
+}
+
+.escalation-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* ✅ Keeps layout consistent without adding scrollbars */
+}
+
+/* =========================================
+   ✅ HEADER SECTION
+========================================= */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #fff;
+  border-bottom: 1px solid #d5ed04;
+  height: 70px;
+}
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; /* stays above sidebar */
+}
+
+.logo-area {
+ display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 70px;
+  transition: 0.3s ease;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.page-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f4f4f4;
+  border-radius: 24px;
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  transition: 0.3s ease;
+}
+
+.user-info:hover {
+  background: #fff8e1;
+  box-shadow: 0 2px 8px rgba(252,209,22,0.25);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+/* =========================================
+   ✅ SIDEBAR NAVIGATION
+========================================= */
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  bottom: 0;
+  width: 190px;
+  background: #000000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  padding: 14px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  color: #ccc;
+  transition: 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar nav ul li:hover,
+.sidebar nav ul li.active {
+  background: #2a2a2a;
+  border-left: 3px solid #00b4d8;
+  color: #00b4d8;
+}
+
+.sidebar-admin {
+  background: #111;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+  position: absolute;   /* Relative to sidebar */
+  bottom: 0;            /* Stick to bottom */
+  left: 0;
+  width: 100%;          /* Matches sidebar width */
+  margin: 0;            /* Remove extra margin */
+  box-sizing: border-box;
+}
+
+.sidebar .admin-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+
+.admin-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.admin-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-role {
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* =========================================
+   ✅ PAGE HEADER + BREADCRUMB
+========================================= */
+.page-header {
+  margin: 20px 40px 10px 260px;
+  padding: 15px 25px;
+  background: linear-gradient(90deg, #fff8e1 0%, #fff 100%);
+  border-left: 5px solid #fcd116;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.page-header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+  color: #111;
+}
+
+.page-header p {
+  color: #333;
+  font-weight: 500;
+}
+
+/* === Breadcrumbs === */
+.breadcrumb {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 4px;
+}
+.breadcrumb span {
+  color: #000;
+  font-weight: 600;
+}
+
+/* =========================================
+   ✅ TICKET SUMMARY BAR
+========================================= */
+.ticket-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin: 15px 40px 25px 260px;
+  background: #fff;
+  padding: 14px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  font-family: "Poppins", sans-serif;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.summary-item .label {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.summary-item .value {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Priority colors */
+.value.medium {
+  color: #f4b400;
+}
+.value.high,
+.value.urgent {
+  color: #d93025;
+}
+.value.low {
+  color: #0f9d58;
+}
+
+/* =========================================
+   ✅ MAIN CONTENT AREA
+========================================= */
+
+/* === SINGLE unified scroll below the header === */
+.scrollable-section {
+  flex: 1;
+  overflow-y: auto; /* ✅ One unified scroll */
+  padding-bottom: 40px;
+  scroll-behavior: smooth;
+}
+
+/* === Content Grid === */
+.content-area {
+  margin-left: 220px;
+  padding: 10px 40px 60px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  animation: fadeInUp 0.6s ease-in-out;
+  overflow: visible; /* ✅ Prevents secondary scrollbar */
+}
+
+/* === CARD STYLE === */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px 24px;
+  border-left: 4px solid #fcd116;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+  margin-bottom: 25px;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #222;
+}
+
+/* =========================================
+   ✅ FORM STYLING
+========================================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+form select,
+form textarea {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fafafa;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+form select:focus,
+form textarea:focus {
+  border-color: #006b3f;
+  box-shadow: 0 0 4px rgba(0,107,63,0.25);
+  outline: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: #fcd116;
+  color: #000;
+}
+.btn-primary:hover {
+  background: #000;
+  color: #fcd116;
+}
+
+.btn-secondary {
+  background: #c8102e;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: #a10b22;
+}
+
+/* =========================================
+   ✅ ACTIVITY LOG + DETAILS
+========================================= */
+.activity-log li {
+  background: #fafafa;
+  border-left: 3px solid #fcd116;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.copy-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+.copy-btn:hover {
+  color: #f4b400;
+}
+
+/* =========================================
+   ✅ RESPONSIVENESS
+========================================= */
+@media (max-width: 900px) {
+  .content-area {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .ticket-summary,
+  .page-header {
+    margin-left: 20px;
+  }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === PROGRESS TRACKER === */
+.progress-tracker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background: transparent;
+  margin-left: 240px;
+  margin-right: 40px;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  padding: 0 30px;
+}
+
+.progress-tracker::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 80px;
+  right: 60px;
+  height: 4px;
+  background: #ddd;
+  border-radius: 4px;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.progress-tracker .step {
+  position: relative;
+  background: #e0e0e0;
+  color: #555;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  z-index: 1;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.progress-tracker .step.completed {
+  background: #ffe680;
+  color: #000;
+}
+
+.progress-tracker .step.active {
+  background: #ffc107;
+  color: #000;
+  box-shadow: 0 0 6px rgba(255, 193, 7, 0.6);
+}
+
+/* === SUBTLE GRADIENTS & CARD SHADOWS === */
+.gradient-card {
+  background: linear-gradient(to bottom right, #ffffff, #f8f9fb);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.gradient-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* === BUTTON HOVER GLOW === */
+.hover-glow:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+  transition: 0.3s ease;
+}
+
+/* === REQUESTER AVATAR SECTION === */
+.requester-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.requester-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid #ffc107;
+}
+
+.requester-name {
+  font-weight: bold;
+  color: #222;
+}
+
+.requester-role {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* === FILE UPLOAD + ATTACHMENTS === */
+.file-upload {
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.attachment-preview {
+  margin-top: 10px;
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.attachment-preview ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.attachment-preview li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  color: red;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* === SINGLE SMOOTH SCROLL — optional custom scrollbar === */
+.scrollable-section::-webkit-scrollbar {
+  width: 8px;
+}
+.scrollable-section::-webkit-scrollbar-thumb {
+  background: #ffc107;
+  border-radius: 6px;
+}
+.scrollable-section::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.header-greeting {
+  margin-left: 20px; /* spacing from logo */
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* HEADER STYLES */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo-greeting-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  height: 40px; /* Adjust as needed */
+  width: auto;
+}
+
+.greeting-text {
+  font-weight: 400;
+  font-size: 14px;
+  color: #222;
+  white-space: nowrap;
+}
+
+.user-info {
+  /* Align user avatar to the right */
+}
+
+.user-avatar-pill {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #000;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.user-avatar-pill:hover {
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+.scrollable-section {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 80px; /* ✅ to push content below fixed header */
+  padding-bottom: 40px;
+}

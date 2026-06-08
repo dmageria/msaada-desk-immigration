@@ -1,0 +1,345 @@
+/* ================================================================
+   ✅ SUCCESSFUL PAGE — UNIFIED LAYOUT
+   Sticky black sidebar + yellow-accented topbar from TicketHistory
+=================================================================== */
+
+/* ---------- LAYOUT CONTAINER ---------- */
+.submitform-container {
+  display: flex;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: #fff;
+  overflow: hidden;
+  color: #000;
+}
+
+/* ---------- TOP BAR ---------- */
+.submitform-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 100;
+  border-bottom: 4px solid #ffd700; /* Yellow accent */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.submitform-topbar-logo {
+  height: 40px;
+}
+
+.submitform-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #000;
+}
+
+.submitform-user-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* ---------- SIDEBAR ---------- */
+.submitform-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 190px;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 70px;
+  padding-left: 1rem;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+}
+
+.submitform-menu ul {
+  list-style: none;
+  width: 100%;
+  padding: 0;
+}
+
+.submitform-menu li {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 14px;
+  width: 100%;
+  color: #fff;
+  border-radius: 6px;
+  padding-left: 0.5rem;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submitform-menu li:hover {
+  background: rgba(255, 255, 255, 0.08);
+  padding-left: 0.8rem;
+  color: #ffd700;
+}
+
+/* ---------- SIDEBAR BOTTOM ---------- */
+.submitform-adminbox {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.submitform-admin-avatar {
+  font-size: 36px;
+}
+
+.submitform-admin-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.submitform-admin-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submitform-admin-role {
+  font-size: 12px;
+  color: #ccc;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+.submitform-main {
+  flex: 1;
+  margin-top: 60px;
+  margin-left: 190px;
+  padding: 2.4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  background: transparent;
+}
+
+/* ---------- SUCCESS CARD ---------- */
+.success-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.success-card {
+  display: flex;
+  width: 85%;
+  max-width: 950px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.success-card:hover {
+  transform: scale(1.01);
+}
+
+/* ---------- IMAGE SECTION ---------- */
+.image-section {
+  width: 50%;
+}
+
+.image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- INFO SECTION ---------- */
+.info-section {
+  width: 50%;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.success-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.success-icon {
+  font-size: 22px;
+}
+
+.system-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 15px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.desk-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+  margin-top: 4px;
+}
+
+.contact {
+  font-size: 13px;
+  color: #444;
+  margin-top: 3px;
+}
+
+/* ---------- TICKET DETAILS BOX ---------- */
+.ticket-details {
+  margin-top: 20px;
+  border: 1px solid #ffe580;
+  background: #fffbe6;
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-shadow: inset 0 0 6px rgba(255, 215, 0, 0.2);
+}
+
+.ticket-details h4 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #222;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #ffd70030;
+  padding-bottom: 4px;
+}
+
+.details-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+/* ---------- THANK YOU SECTION ---------- */
+.thanks {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.thanks h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
+}
+
+.thanks p {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.back-btn {
+  background: #000;
+  color: #fff;
+  border: 2px solid #000;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #ffd700;
+  color: #000;
+  border-color: #ffd700;
+  transform: scale(1.03);
+}
+
+/* ---------- REDIRECT TEXT ---------- */
+.redirect {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .success-card {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .image-section,
+  .info-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .submitform-sidebar {
+    width: 160px;
+  }
+
+  .submitform-main {
+    margin-left: 160px;
+    padding: 1.4rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .submitform-sidebar {
+    display: none;
+  }
+
+  .submitform-main {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .success-card {
+    width: 100%;
+  }
+
+  .ticket-details {
+    padding: 12px;
+  }
+
+  .details-row {
+    font-size: 13px;
+  }
+}

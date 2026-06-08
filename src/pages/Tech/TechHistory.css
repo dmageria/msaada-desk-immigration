@@ -1,0 +1,904 @@
+/* === TECH DASHBOARD STYLES (Professional Compact Version - Refined Spacing) === */
+
+/* === GLOBAL RESET === */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fb;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+:root {
+  --accent-yellow: #ffd60a;
+  --accent-yellow-glow: rgba(255, 214, 10, 0.6);
+  --accent-blue: #00b4d8;
+}
+
+
+#root, .tech-dashboard {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* === HEADER (TOPBAR) === */
+.tech-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  border-bottom: 2px solid var(--accent-yellow);
+  box-shadow: 0 0 10px var(--accent-yellow-glow);
+  z-index: 10;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* tighter */
+}
+
+.topbar-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.tech-topbar h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.tech-topbar h2 span {
+  color: #fff;
+}
+
+.tech-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #000;
+}
+
+.user-avatar {
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+/* === LAYOUT BODY === */
+.tech-body {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 70px);
+  margin-top: 70px;
+  overflow: hidden;
+  background: #f8f9fb;
+}
+
+/* === SIDEBAR === */
+.tech-sidebar {
+  width: 190px;
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 0;
+  position: fixed;
+  top: 70px;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(255, 214, 10, 0.1);
+  border-right: 1px solid rgba(255, 214, 10, 0.2);
+}
+
+
+.tech-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-menu li {
+  padding: 10px 22px; /* reduced */
+  font-weight: 500;
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.tech-menu li:hover,
+.tech-menu li.active {
+  background: #1a1a1a;
+  border-left: 3px solid #00b4d8;
+  color: #00b4d8;
+}
+
+.tech-menu li a {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* === SIDEBAR USER BOX === */
+.tech-user {
+  background: #111;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px; /* refined */
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  bottom: 0;
+}
+
+.tech-user img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.tech-user p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* === MAIN CONTENT === */
+.tech-main {
+  flex: 1;
+  margin-left: 190px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+  scroll-behavior: smooth;
+  transition: 0.3s;
+  padding: 15px 20px;
+  box-sizing: border-box;
+}
+
+/* Scrollbar (Chrome) */
+.tech-main::-webkit-scrollbar {
+  width: 6px;
+}
+.tech-main::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3px;
+}
+
+/* === SUMMARY SECTION === */
+.summary-section {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 12px 18px;
+  background: #fff;
+  border-radius: 8px;
+  margin: 12px 20px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.summary-card {
+  flex: 1;
+  background: #fff8e1;
+  border-radius: 10px;
+  text-align: center;
+  padding: 14px 10px;
+  border: 1px solid #ffe566;
+  box-shadow: 0 0 12px rgba(255, 214, 10, 0.3);
+  transition: all 0.25s ease;
+}
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px var(--accent-yellow-glow);
+}
+.summary-card h3 {
+  color: #00b4d8;
+   margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.summary-card p {
+  color: #444;
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* === CREATE TICKET BUTTON === */
+.create-ticket-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+  font-size: 0.85rem;
+}
+.create-ticket-btn:hover {
+  background: #00b4d8;
+}
+
+/* === FILTER BAR === */
+.snap-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.snap-filter-bar input,
+.snap-filter-bar select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.snap-filter-bar input:focus,
+.snap-filter-bar select:focus {
+  border-color: #00b4d8;
+}
+
+/* === MAIN CONTENT AREA === */
+.snap-content {
+  background: #fff;
+  margin: 8px 20px 16px;
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow: 0 0 3px rgba(0,0,0,0.06);
+  font-size: 0.86rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  box-sizing: border-box;
+  max-width: calc(100vw - 230px);
+}
+
+/* === TABLE === */
+.snap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  max-width: calc(100vw - 230px);
+}
+
+.snap-table th,
+.snap-table td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.snap-table th {
+  background: linear-gradient(to right, #fafafa, #f3f3f3);
+  color: #111;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-bottom: 2px solid #e0e0e0;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 12px;
+}
+
+
+.snap-table tbody tr:hover {
+  background: #f9fcff;
+  transition: background 0.2s ease;
+}
+
+/* === STATUS COLORS === */
+.snap-status {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.snap-status.open { color: #d32f2f; }
+.snap-status.in-progress { color: #0077b6; }
+.snap-status.resolved { color: #388e3c; }
+.snap-status.pending { color: #ff9500; }
+.snap-status.closed { color: #6e6e73; }
+
+/* === ACTION BUTTONS === */
+.action-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.action-icon {
+  font-size: 16px;
+  color: #00b4d8;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.action-icon:hover {
+  transform: scale(1.1);
+  color: #008cba;
+}
+
+/* === BUTTONS === */
+.edit-btn,
+.save-btn,
+.cancel-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.edit-btn { background: #000; color: #fff; }
+.edit-btn:hover { background: #333; }
+.save-btn { background: #00b4d8; color: #fff; }
+.save-btn:hover { background: #0096c7; }
+.cancel-btn { background: #eee; color: #333; }
+.cancel-btn:hover { background: #ddd; }
+
+/* === TOAST === */
+.toast-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0077b6;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  animation: fadeInOut 3s ease forwards;
+  z-index: 2000;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+
+/* === HISTORY PAGE === */
+.tech-history-page {
+  background: #f8f9fb;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  padding: 15px 25px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 20px 0 8px;
+  border-left: 4px solid #0078d7;
+  padding-left: 8px;
+}
+
+.table-container {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* === TABLE STYLING === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+thead th {
+  padding: 10px 12px;
+}
+
+tbody td {
+  padding: 10px 12px;
+}
+
+/* === SIDEBAR ADMIN INFO (Flush Bottom) === */
+.sidebar-admin {
+  background: #111;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  z-index: 3;
+  margin: 0;
+}
+
+.admin-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+
+.admin-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.admin-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-role {
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* === SECTION SPACING FIX === */
+.tech-main section {
+  margin-top: 35px;
+  padding-top: 10px;
+  border-top: 1px solid #e4e6eb;
+}
+
+.tech-main section h3 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: #222;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(255, 214, 10, 0.4);
+  border-left: 4px solid var(--accent-yellow);
+  padding-left: 8px;
+}
+/* ================================
+   PRIORITY BADGES
+================================ */
+.priority-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+
+/* 🔴 High */
+.priority-badge.high {
+  background: #d32f2f;
+}
+
+/* 🟠 Medium */
+.priority-badge.medium {
+  background: #ff9800;
+}
+
+/* 🟢 Low */
+.priority-badge.low {
+  background: #388e3c;
+}
+/* Make download button match the edit button */
+.download-btn {
+  text-decoration: none;       /* remove link underline */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;           /* same as edit button */
+  border-radius: 20px;         /* pill-style */
+}
+
+/* If you want download to be DIFFERENT COLOR (optional) */
+.download-btn {
+  background: #d4ac0d;         /* gold color */
+  color: white;
+}
+
+.download-btn:hover {
+  background: #b8920b;
+}
+/* === DASHBOARD SUMMARY CARD STYLE (MATCH IMAGE PROVIDED) === */
+.summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-radius: 18px;
+  color: #fff;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- Hover Animation --- */
+.summary-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* === CARD COLOR VARIANTS === */
+.summary-card.black {
+  background: #000;
+}
+
+.summary-card.red {
+  background: #e53935;
+}
+
+.summary-card.purple {
+  background: #6a1b9a;
+}
+
+.summary-card.yellow {
+  background: #f9a825;
+}
+
+/* === ICON STYLE === */
+.summary-card .card-icon {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover .card-icon {
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* === CARD TEXT === */
+.summary-card .card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.summary-card .card-info h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+.summary-card .card-info p {
+  font-size: 0.95rem;
+  margin: 6px 0 0;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* === ICON COLOR PER CARD === */
+.summary-card.black .card-icon {
+  color: #fff;
+}
+
+.summary-card.red .card-icon {
+  color: #ffebee;
+}
+
+.summary-card.purple .card-icon {
+  color: #e1bee7;
+}
+
+.summary-card.yellow .card-icon {
+  color: #fff8e1;
+}
+/* === MY TICKETS HEADER AREA (MATCH DASHBOARD STYLE) === */
+.my-tickets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin: 20px 0 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Left Title with Icon */
+.my-tickets-header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.my-tickets-header .header-left .header-icon {
+  font-size: 1.3rem;
+  color: #1e40af; /* Deep blue accent */
+}
+
+.my-tickets-header .header-left h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Right Button */
+.my-tickets-header .header-right .create-ticket-btn {
+  background: #000;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.my-tickets-header .header-right .create-ticket-btn:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+/* === SEARCH + FILTER AREA (Styled like dashboard filter bar) === */
+.snap-filter-bar {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.snap-filter-bar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.snap-filter-bar input:focus {
+  border-color: #1e40af;
+}
+
+.snap-filter-bar select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.snap-filter-bar button {
+  background: #f1f1f1;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.snap-filter-bar button:hover {
+  background: #e5e5e5;
+}
+/* =========================================
+   🧩 MY TICKETS HEADER + SEARCH AREA
+   (Matches uploaded image style)
+========================================= */
+
+.my-tickets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === Left side: Title and icon === */
+.my-tickets-header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.my-tickets-header .header-left h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+.my-tickets-header .header-icon {
+  background: #ffe58a;
+  color: #000;
+  font-size: 1.3rem;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+/* === Middle: Search + Filter === */
+.my-tickets-header .header-middle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.my-tickets-header .header-middle input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 240px;
+  outline: none;
+  transition: 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.my-tickets-header .header-middle input:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 4px rgba(255, 204, 0, 0.5);
+}
+
+.my-tickets-header .header-middle select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9fafb;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.my-tickets-header .header-middle button {
+  background: #facc15;
+  border: none;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.my-tickets-header .header-middle button:hover {
+  background: #eab308;
+}
+
+/* === Right: Create Ticket Button === */
+.my-tickets-header .header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.my-tickets-header .create-ticket-btn {
+  background: linear-gradient(90deg, #111827, #374151);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.my-tickets-header .create-ticket-btn:hover {
+  background: linear-gradient(90deg, #1f2937, #4b5563);
+  transform: translateY(-1px);
+}
+
+/* === Responsive behavior === */
+@media (max-width: 900px) {
+  .my-tickets-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .my-tickets-header .header-middle {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .my-tickets-header .header-right {
+    justify-content: center;
+  }
+}
+/* === FIX SPACING BETWEEN HEADER AND OPEN TICKETS === */
+.my-tickets-header {
+  margin-bottom: 0; /* Remove bottom gap */
+}
+
+.snap-content, 
+.section-title, 
+.open-tickets-section {
+  margin-top: 0 !important; /* Remove top gap before table */
+  padding-top: 0 !important;
+}
+/* === SUMMARY SECTION (Centered + Tight Top Spacing) === */
+.summary-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;                 /* even space between cards */
+  padding: 10px 0;           /* reduced vertical padding */
+  margin: 8px auto 20px;     /* small top margin, normal bottom */
+  background: transparent;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+.summary-card .card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* center text horizontally */
+  justify-content: center;   /* center vertically */
+  text-align: center;
+  color: #fff;
+}
+
+.summary-card .card-info h2,
+.summary-card .card-info p {
+  color: #fff !important;    /* ensure white text */
+  text-align: center;
+}

@@ -1,0 +1,468 @@
+/* ================================
+   FIXED SMART HEADER (Global)
+=================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  background: white;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+/* Logo and Nav Items */
+.header .left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header img.logo-img {
+  height: 55px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.header img.logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* Navigation Links */
+.header span {
+  font-weight: 500;
+  color: #222;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.header span:hover {
+  color: #007bff;
+  transform: translateY(-2px);
+}
+
+/* Right Section (Logout / User) */
+.header .right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header .logout {
+  background: #000;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.header .logout:hover {
+  background: #333;
+  transform: scale(1.05);
+}
+
+/* Adjust main content to not hide under fixed header */
+.main-content {
+  margin-top: 90px;
+}
+
+/* ================================
+   ABOUT PAGE
+=================================== */
+.about-page {
+  background: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+}
+
+/* Hero Section */
+.about-hero {
+  width: 100%;
+  height: 550px;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+}
+
+/* "Who We Are" Section */
+.about-section {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-size: 2.3rem;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 1.2rem;
+}
+
+.about-section p {
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* Vision, Mission, Values Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto 5rem;
+  padding: 0 2rem;
+}
+
+.about-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.about-card img {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.about-card h3 {
+  font-size: 1.4rem;
+  color: #000;
+  margin-bottom: 0.75rem;
+}
+
+.about-card p {
+  font-size: 0.98rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Footer Styling */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 50px 25px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.footer-logo {
+  height: 100px;
+  margin-bottom: 1rem;
+}
+
+.footer h3 {
+  color: #fff;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.footer p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer ul li {
+  margin: 0.5rem 0;
+}
+
+.footer ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer ul li a:hover {
+  color: #ddd;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  margin-top: 25px;
+  padding-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  .header .left {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header span {
+    font-size: 0.95rem;
+  }
+
+  .header .logout {
+    padding: 6px 15px;
+    font-size: 0.9rem;
+  }
+
+  .about-hero {
+    height: 60vh;
+  }
+
+  .about-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .about-section p {
+    font-size: 0.95rem;
+  }
+
+  .about-card {
+    padding: 1.5rem;
+  }
+}
+
+/* ================================
+   MY TICKET PAGE STYLING
+=================================== */
+
+/* LAYOUT */
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f9fb;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: black;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.sidebar .menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar .menu li {
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.sidebar .menu li:hover,
+.sidebar .menu .active {
+  background: #004080;
+}
+
+.sidebar .admin-btn {
+  background: #004080;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* MAIN SECTION */
+.main-section {
+  flex: 1;
+  margin-left: 240px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* TICKET HEADER (renamed to avoid conflict) */
+.ticket-header {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-header .left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ticket-header .logo-img {
+  width: 90px;
+  height: auto;
+}
+
+.ticket-header .right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.greeting {
+  font-weight: bold;
+}
+
+.profile-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* TABLES */
+.table-container {
+  margin: 30px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table-container h2 {
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table th,
+table td {
+  border: 1px solid #ccc;
+  text-align: left;
+  padding: 8px;
+}
+
+th {
+  background: #f2f2f2;
+}
+
+.edit-btn,
+.view-btn {
+  background: #004080;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  margin-right: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.edit-btn:hover,
+.view-btn:hover {
+  background: #002f60;
+}
+
+/* FOOTER */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 35px 25px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+  flex-wrap: nowrap;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+  text-align: left;
+}
+
+.footer-logo img {
+  width: 220px;
+  margin-bottom: 15px;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 12px;
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: center;
+}

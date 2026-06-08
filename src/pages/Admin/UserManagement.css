@@ -1,0 +1,490 @@
+/* =====================================================
+  MODERN LIGHT MODE DASHBOARD — CLEAN & GLASSY
+===================================================== */
+
+/* === GLOBAL === */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9f9f9;
+  overflow-x: hidden;
+}
+
+/* === CONTAINERS === */
+#root, .tech-dashboard {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🚀 === TOPBAR - ADJUSTED HEIGHT === 🚀 */
+.tech-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px; /* ADJUSTED: 70px * 0.8 = 56px */
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.2rem; /* ADJUSTED: 1.5rem * 0.8 = 1.2rem */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.topbar-logo {
+  height: 44px; /* ADJUSTED: 55px * 0.8 = 44px */
+}
+
+.tech-user-info {
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* ADJUSTED: scaled down from 0.6rem */
+  font-size: 0.76rem; /* ADJUSTED: 0.95rem * 0.8 = 0.76rem */
+}
+
+/* === BODY LAYOUT - ADJUSTED MARGIN-TOP === */
+.tech-body {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 56px); /* ADJUSTED: New Topbar height */
+  overflow: hidden;
+  margin-top: 56px; /* ADJUSTED: New Topbar height */
+}
+
+/* 🚀 === SIDEBAR - ADJUSTED WIDTH AND PADDING === 🚀 */
+.tech-sidebar {
+  width: 185px; /* ADJUSTED: 190px * 0.8 = 152px */
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 56px; /* ADJUSTED: Matches new Topbar height */
+  left: 0;
+  bottom: 0;
+  z-index: 999;
+  overflow-y: auto;
+  padding: 12px 0; /* ADJUSTED: 15px * 0.8 = 12px */
+}
+
+.tech-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tech-menu li {
+  padding: 6px 14px; /* ADJUSTED: scaled down */
+  font-size: 0.83rem; /* ADJUSTED: scaled down from 0.83rem */
+  font-weight: 500;
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* ADJUSTED: scaled down */
+}
+
+.tech-menu li:hover {
+  background: #1a1a1a;
+  border-left: 3px solid #22aaff; /* ADJUSTED: scaled down from 4px */
+  padding-left: 17px; /* ADJUSTED: scaled down from 22px */
+}
+
+.tech-menu li.active {
+  background: #111;
+  border-left: 3px solid #22aaff;
+  color: #00b4d8;
+}
+
+.tech-menu a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* === SIDEBAR ADMIN INFO (STICKY BOTTOM) === */
+.sidebar-admin {
+ background: #111;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+}
+
+.admin-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+
+.admin-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.admin-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.admin-role {
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* 🚀 === MAIN AREA - ADJUSTED MARGIN-LEFT === 🚀 */
+.tech-main {
+  flex: 1;
+  margin-left: 180px; /* ADJUSTED: Matches new sidebar width (190px * 0.8) */
+  background: #f4f6f9;
+  overflow-y: auto;
+  padding: 0; /* Removed padding here, moved it to .tech-main-content */
+}
+
+/* 🌟 === NEW WRAPPER FOR GLOBAL SCALING === 🌟 */
+.tech-main-content {
+  transform: scale(0.8);
+  transform-origin: top left;
+  /* Adjust width to offset the scaling effect and fill the container */
+  width: 125%; 
+  height: 125%;
+
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* === FILTER BAR === */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.4rem;
+  margin-bottom: 0.6rem;
+  background: #f8fafc;
+  padding: 8px 15px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 2px rgba(0,0,0,0.05);
+}
+
+.filter-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 35px 8px 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.search-box input:focus {
+  border-color: #22aaff;
+  box-shadow: 0 0 0 2px rgba(34,170,255,0.1);
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font-size: 13px;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.filter-select:hover {
+  border-color: #22aaff;
+}
+
+/* === CREATE USER BUTTON === */
+.create-user-btn {
+  background: #000 !important;
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.create-user-btn:hover {
+  background: #222 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* === TABLE CONTAINER === */
+.table-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  overflow-x: auto;
+  padding: 1rem 1.2rem;
+}
+
+.table-container h2 {
+  font-size: 1.2rem;
+  color: #010d24;
+  margin-bottom: 0.3rem;
+  border-left: 4px solid #22aaff;
+  padding-left: 10px;
+}
+
+/* === USER TABLE === */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+  color: #1e293b;
+  min-width: 1150px; /* ensures consistent alignment for multiple columns */
+}
+
+.user-table th,
+.user-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.user-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  font-size: 12px;
+  color: #334155;
+  text-transform: capitalize;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.user-table tr:hover td {
+  background: #f9fafb;
+}
+
+.user-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* === INLINE EDIT INPUTS === */
+.user-table input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+.user-table input:focus {
+  border-color: #22aaff;
+  box-shadow: 0 0 0 1px rgba(34,170,255,0.15);
+}
+
+/* === STATUS LABELS === */
+.status {
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.status.active {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status.inactive {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* === BADGES FOR DEPARTMENTS === */
+.badge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.badge.hr { background: #f97316; }
+.badge.finance { background: #2563eb; }
+.badge.it { background: #22c55e; }
+.badge.marketing { background: #e11d48; }
+.badge.support { background: #7e22ce; }
+
+/* === ACTION BUTTONS === */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin: 2px;
+}
+
+.icon-btn.edit {
+  background: #0f172a;
+  color: #fff;
+}
+
+.icon-btn.edit:hover {
+  background: #1e293b;
+}
+
+.icon-btn.delete {
+  background: #ef4444;
+  color: #fff;
+}
+
+.icon-btn.delete:hover {
+  background: #dc2626;
+}
+
+.icon-btn.save {
+  background: #15803d;
+  color: #fff;
+}
+
+.icon-btn.cancel {
+  background: #475569;
+  color: #fff;
+}
+
+/* === STATS CARDS === */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.stat-icon {
+  font-size: 2.2rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.8rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-info h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-info p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.stats-container .stat-card:nth-child(1) { background: #000; color: #fff; }
+.stats-container .stat-card:nth-child(2) { background: #dc2626; color: #fff; }
+.stats-container .stat-card:nth-child(3) { background: #7e22ce; color: #fff; }
+
+/* === RESPONSIVE - ADJUSTED BREAKPOINT and PADDING === */
+@media (max-width: 900px) {
+  /* Using original values here as the media query often overrides the scale for mobile */
+  .tech-sidebar { display: none; }
+  .tech-main { margin-left: 0; padding: 1rem; }
+  /* Need to remove the scaling wrapper if the sidebar is gone */
+  .tech-main-content { 
+      transform: none; 
+      width: 100%;
+      height: auto;
+      padding: 1rem; /* Adjust padding for mobile view */
+  }
+  .filter-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .create-user-btn { width: 100%; text-align: center; }
+  .user-table { min-width: 950px; }
+}
+
+/* === SECTION DIVIDER === */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+  margin: 1.5rem 0;
+  opacity: 0.6;
+}
+
+

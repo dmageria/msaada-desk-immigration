@@ -1,0 +1,373 @@
+/* =======================================================
+   SUBMIT FORM PAGE — CLEAN, RESPONSIVE, POLISHED (SIDE-BY-SIDE INPUTS)
+======================================================= */
+
+/* ---------- CONTAINER ---------- */
+.submitform-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Poppins", sans-serif;
+  color: #000;
+  overflow: hidden;
+  position: relative;
+  background: #f9fafc;
+}
+
+/* ---------- SIDEBAR ---------- */
+.submitform-sidebar {
+  width: 180px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 20px 0;
+  position: fixed;
+  top: 70px;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  overflow-y: auto;
+}
+
+.submitform-sidebar::-webkit-scrollbar {
+  width: 10px;
+}
+.submitform-sidebar::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 3px;
+}
+
+/* ---------- SIDEBAR MENU ---------- */
+.submitform-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.submitform-menu li {
+  padding: 8px 18px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.submitform-menu li:hover,
+.submitform-menu li.active {
+  background: #1a1a1a;
+  border-left: 3px solid #00b4d8;
+  color: #00b4d8;
+}
+
+/* ---------- ADMIN INFO ---------- */
+.submitform-adminbox {
+  background: #111;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.submitform-admin-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+}
+
+.submitform-admin-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.submitform-admin-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.submitform-admin-role {
+  font-size: 11px;
+  color: #bbb;
+}
+
+/* ---------- TOP BAR ---------- */
+.submitform-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #ffffff;
+  color: #001f3f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.submitform-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.submitform-topbar-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.submitform-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.submitform-user-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ---------- MAIN AREA ---------- */
+.submitform-main {
+  flex: 1;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-y: auto;
+  margin-top: 70px;
+  margin-left: 190px;
+  padding: 2.4rem 2rem;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.submitform-main::before {
+  content: "";
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 70px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* ---------- FORM WRAPPER ---------- */
+.submitform-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.97);
+  border-radius: 14px;
+  max-width: 620px; /* widened slightly for side-by-side inputs */
+  margin: 2rem auto;
+  padding: 1.8rem 2rem;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+  transition: all 0.3s ease;
+  }
+
+.submitform-wrapper:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.submitform-wrapper h2 {
+  color: #001f3f;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.submitform-wrapper p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+.submitform-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem; /* space between side-by-side inputs */
+  margin-bottom: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.submitform-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 48%; /* ensures side-by-side on desktop */
+}
+
+.submitform-wrapper label {
+  font-size: 0.85rem;
+  color: #111;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.submitform-wrapper input,
+.submitform-wrapper select,
+.submitform-wrapper textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #000;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.submitform-wrapper input[type="file"] {
+  padding: 0;
+}
+
+.submitform-wrapper textarea {
+  resize: none;
+  min-height: 90px;
+}
+
+/* ---------- FAQ SECTION ---------- */
+.submitform-faqs {
+  background: rgba(0, 31, 63, 0.05);
+  border-left: 4px solid #003366;
+  padding: 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 1.2rem;
+}
+
+.submitform-faqs ul {
+  margin: 0.4rem 0 0 1rem;
+  padding: 0;
+}
+
+.submitform-faqs li {
+  margin-bottom: 0.25rem;
+  color: #333;
+  font-size: 0.85rem;
+}
+
+/* ---------- PRIORITY SECTION ---------- */
+.submitform-priority {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.submitform-priority label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #000;
+  font-size: 0.9rem;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+.submitform-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 42%;
+  display: block;
+  margin: 1.2rem auto 0 auto;
+  text-align: center;
+}
+
+.submitform-btn:hover {
+  background-color: #002244;
+  transform: translateY(-2px);
+}
+
+/* ---------- SCROLLBAR ---------- */
+.submitform-main::-webkit-scrollbar {
+  width: 7px;
+}
+
+.submitform-main::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+/* ---------- RESPONSIVE FIXES ---------- */
+@media (max-width: 768px) {
+  .submitform-sidebar {
+    width: 160px;
+  }
+  .submitform-main {
+    margin-left: 160px;
+    padding: 1.4rem 1rem;
+  }
+  .submitform-wrapper {
+    max-width: 90%;
+    padding: 1.4rem 1.6rem;
+  }
+  .submitform-col {
+    min-width: 100%; /* stack inputs on smaller screens */
+  }
+}
+
+@media (max-width: 500px) {
+  .submitform-sidebar {
+    display: none;
+  }
+  .submitform-main {
+    margin-left: 0;
+    padding: 1.2rem;
+  }
+  .submitform-col {
+    min-width: 100%;
+  }
+}
+
+/* ---------- GENERAL FIXES ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  background: #f9f9f9;
+}
+
+.required {
+  color: red;
+  font-weight: bold;
+}

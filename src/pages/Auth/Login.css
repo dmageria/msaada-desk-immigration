@@ -1,0 +1,247 @@
+/* =========================================
+   FINAL — BULLETPROOF LOGIN PAGE
+   ✅ Full vertical scroll
+   ✅ No horizontal overflow
+   ✅ Logo fully visible at 100% zoom
+   ✅ Mobile & short-screen friendly
+   ✅ Namespaced classes to avoid conflicts
+========================================= */
+
+/* ---------- GLOBAL RESET ---------- */
+.msaada-html,
+.msaada-body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.msaada-all,
+.msaada-all::before,
+.msaada-all::after {
+  box-sizing: inherit;
+}
+
+.msaada-root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+.msaada-login-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; 
+  width: 100%;
+  min-height: 100vh;
+  padding: 4rem 1rem 3rem 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.msaada-login-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 3rem 2.5rem;
+  width: min(90%, 480px);
+  text-align: center;
+  color: #222;
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.25),
+    inset 0 0 15px rgba(255, 255, 255, 0.2);
+  animation: msaada-fadeIn 1.2s ease-in-out forwards;
+  margin: 0 auto;
+}
+
+.msaada-logo-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.msaada-logo {
+  height: 80px;
+  width: auto;
+}
+
+.msaada-welcome-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 0.4rem;
+}
+
+.msaada-welcome-subtitle {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 1.4rem;
+}
+
+.msaada-login-form {
+  text-align: left;
+}
+
+.msaada-login-form label {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.msaada-login-form input[type="text"],
+.msaada-login-form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.msaada-login-form input:focus {
+  border: 1px solid #f3722c;
+  box-shadow: 0 0 8px rgba(243, 114, 44, 0.35);
+}
+
+.msaada-login-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  background: rgba(255, 255, 255, 0.95);
+  color: #000;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+}
+
+.msaada-login-form select:focus {
+  border: 1px solid #f3722c;
+  box-shadow: 0 0 8px rgba(243, 114, 44, 0.35);
+}
+
+.msaada-password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.msaada-show-password {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: none;
+  border: none;
+  color: #7c7c7c;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.msaada-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.msaada-remember-me {
+  font-size: 13px;
+  color: #333;
+}
+
+.msaada-forgot-link {
+  font-size: 13px;
+  color: #f3722c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.msaada-login-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #f3722c, #f94144);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.msaada-login-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(249, 65, 68, 0.3);
+}
+
+.msaada-signup-text {
+  font-size: 13px;
+  color: #333;
+  margin-top: 1.2rem;
+}
+
+.msaada-signup-text a {
+  color: #f3722c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes msaada-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 500px) {
+  .msaada-login-card {
+    padding: 2rem 1.5rem;
+  }
+  .msaada-welcome-title {
+    font-size: 22px;
+  }
+  .msaada-welcome-subtitle {
+    font-size: 13px;
+  }
+  .msaada-login-form input,
+  .msaada-login-form select {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .msaada-login-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 700px) {
+  .msaada-login-page {
+    padding-top: 2rem;
+  }
+}
