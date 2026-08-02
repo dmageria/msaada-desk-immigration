@@ -11,7 +11,7 @@ import "./Successful.css";
 
 const Successful = () => {
   const navigate = useNavigate();
-  const [countdown, setCountdown] = useState(29);
+  const [countdown, setCountdown] = useState(15);
   const [userName, setUserName] = useState("User");
   const [greeting, setGreeting] = useState("");
   const [ticketId, setTicketId] = useState("");

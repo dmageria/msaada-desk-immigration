@@ -14,6 +14,7 @@ const Escalation = () => {
 
   // Form state
   const [reason, setReason] = useState("");
+  const [reasonError, setReasonError] = useState("");
   const [escalationComment, setEscalationComment] = useState("");
   const [comments, setComments] = useState([]);
   const [attachments, setAttachments] = useState([]);
@@ -79,11 +80,21 @@ const Escalation = () => {
   // Submit Escalation
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (reason.trim() === "") {
+      setReasonError("Please select a reason for escalation before submitting.");
+      return;
+    }
+
+    setReasonError("");
     const now = new Date().toISOString();
     setLastEscalationTime(now);
     localStorage.setItem("lastEscalationTime", now);
     alert("Ticket Escalated Successfully!");
     handleAddComment();
+  };
+
+  const handleCancel = () => {
+    navigate("/tech/tickets", { replace: true });
   };
 
   // 24-hour reminder logic
@@ -228,7 +239,13 @@ const Escalation = () => {
                   <label>Reason for Escalation</label>
                   <select
                     value={reason}
-                    onChange={(e) => setReason(e.target.value)}
+                    onChange={(e) => {
+                      setReason(e.target.value);
+                      if (e.target.value.trim() !== "") {
+                        setReasonError("");
+                      }
+                    }}
+                    required
                   >
                     <option value="">Select a reason</option>
                     <option value="urgent">
@@ -241,6 +258,9 @@ const Escalation = () => {
                       Time-sensitive - Approaching deadline
                     </option>
                   </select>
+                  {reasonError && (
+                    <p className="field-error">{reasonError}</p>
+                  )}
 
                   <label>Additional Comments</label>
                   <textarea
@@ -283,7 +303,7 @@ const Escalation = () => {
                     <button
                       type="button"
                       className="btn-secondary hover-glow"
-                      onClick={() => navigate("/")}
+                      onClick={() => window.location.href = "/tech/tickets"}
                     >
                       Cancel
                     </button>

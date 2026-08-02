@@ -445,7 +445,7 @@ const SubmitForm = () => {
                     checked={formData.priority === level}
                     onChange={handleChange}
                   />{" "}
-                  {level === "Medium" ? "Good to Do / Medium" : level}
+                  {level === "Medium" ? "Medium" : level}
                 </label>
               ))}
             </div>
